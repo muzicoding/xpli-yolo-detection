@@ -1,11 +1,14 @@
 # 基于FastAPI的YOLO目标检测项目
 
-安装依赖
+## 安装依赖
 ```bash
 pip install -r requirements.txt
 ```
 
-项目结构
+## 配置
+`config.py`中配置MinIO和数据库信息
+
+## 项目结构
 ```text
 yolo-detection/
 ├── app/
@@ -23,7 +26,19 @@ yolo-detection/
 │   └── api/
 │       └── v1/
 │           └── detection.py    # 路由接口
-├── uploads/                    # 临时上传目录（可选）
 ├── requirements.txt
 └── README.md
 ```
+## 接口
+### 上传图片并检测
+```bash
+curl -X POST http://localhost:8000/api/v1/detection/upload \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@test.jpg"
+```
+
+### 获取检测结果
+```bash
+curl http://localhost:8000/api/v1/detection/a1b2c3...
+```
+

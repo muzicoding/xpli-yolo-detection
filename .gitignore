@@ -1,3 +1,6 @@
 *.pt
 .idea
 .env
+*.pyc
+bus.jpg
+draft.py
