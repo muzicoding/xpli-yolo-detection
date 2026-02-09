@@ -2,5 +2,5 @@
 .idea
 .env
 *.pyc
-bus.jpg
+*.jpg
 draft.py
